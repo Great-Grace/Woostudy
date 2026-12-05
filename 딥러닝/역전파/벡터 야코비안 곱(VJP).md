@@ -55,17 +55,14 @@ x_{21} w_{12}+x_{22} w_{22}
 \dfrac{\partial y_{11}}{\partial w_{12}} &
 \dfrac{\partial y_{11}}{\partial w_{21}} &
 \dfrac{\partial y_{11}}{\partial w_{22}} \\[1.2em]
-
 \dfrac{\partial y_{12}}{\partial w_{11}} &
 \dfrac{\partial y_{12}}{\partial w_{12}} &
 \dfrac{\partial y_{12}}{\partial w_{21}} &
 \dfrac{\partial y_{12}}{\partial w_{22}} \\[1.2em]
-
 \dfrac{\partial y_{21}}{\partial w_{11}} &
 \dfrac{\partial y_{21}}{\partial w_{12}} &
 \dfrac{\partial y_{21}}{\partial w_{21}} &
 \dfrac{\partial y_{21}}{\partial w_{22}} \\[1.2em]
-
 \dfrac{\partial y_{22}}{\partial w_{11}} &
 \dfrac{\partial y_{22}}{\partial w_{12}} &
 \dfrac{\partial y_{22}}{\partial w_{21}} &
@@ -79,42 +76,43 @@ x_{21} & 0 & x_{22} & 0 \\
 \end{bmatrix}
 ```
 
-상류층에서 내려온 역전파인 $\frac{\partial L}{\partial y}$는 스칼라값인 loss를 $y$로 미분한 결과이므로 사이즈가 4인 가로or세로 벡터이다. 이를 $\mathbf{G}$로 놓고 행렬로 정의하자.
+상류층에서 내려온 역전파인 $\frac{\partial L}{\partial \mathbf{y}}$는 스칼라값인 loss를 $\mathbf{y}$로 미분한 결과이므로 사이즈가 4인 가로 또는 세로 벡터이다. 이를 $\mathbf{G}$로 놓고 행렬로 정의하자.
 
 ```math
-\mathbf{G} = 
-\frac{\partial L}{\partial \mathbf{y}} = 
+\begin{aligned}
+\mathbf{G} &= \frac{\partial L}{\partial \mathbf{y}} =
 \begin{bmatrix}
 g_{11} & g_{12} \\ g_{21} & g_{22}
 \end{bmatrix} \\[1.2em]
-\mathbf{g}^{T} = \begin{bmatrix}
+\mathbf{g}^{T} &= \begin{bmatrix}
 g_{11} & g_{12} & g_{21} & g_{22}
 \end{bmatrix}
+\end{aligned}
 ```
 
 VJP는 벡터를 왼쪽에 곱해주므로, 가로 벡터로 편다. 이제 역전파 계산을 위해 위의 야코비안 행렬과 곱해주자.
 
 ```math
-\frac{\partial L}{\partial \mathbf{y}} \cdot 
-\frac{\partial \mathbf{y}}{\partial \mathbf{W}} = 
+\begin{aligned}
+\frac{\partial L}{\partial \mathbf{y}} \cdot
+\frac{\partial \mathbf{y}}{\partial \mathbf{W}} &=
 \mathbf{g}^{T} \boldsymbol{J} =
 \begin{bmatrix}
 g_{11} & g_{12} & g_{21} & g_{22}
 \end{bmatrix}
-
 \begin{bmatrix}
 x_{11} & 0 & x_{12} & 0 \\
 0 & x_{11} & 0 & x_{12} \\
 x_{21} & 0 & x_{22} & 0 \\
 0 & x_{21} & 0 & x_{22}
 \end{bmatrix} \\[1.2em]
-
-= \begin{bmatrix}
+&= \begin{bmatrix}
 g_{11} x_{11} + g_{21} x_{21} &
 g_{12} x_{11} + g_{22} x_{21} &
 g_{11} x_{12} + g_{21} x_{22} &
 g_{12} x_{12} + g_{22} x_{22}
 \end{bmatrix}
+\end{aligned}
 ```
 
 계산이 끝났으므로 다시 원래 형태 행렬로 되돌린다.
@@ -139,17 +137,15 @@ g_{12} x_{12} + g_{22} x_{22}
 x_{11} & x_{21} \\
 x_{12} & x_{22}
 \end{bmatrix}
-
 \begin{bmatrix}
 g_{11} & g_{12} \\
 g_{21} & g_{22}
 \end{bmatrix}
-
 = \mathbf{X}^{T} \frac{\partial L}{\partial \mathbf{y}}
 ```
 
 # 복잡도
 
-레이어의 입력 크기가 $n$이고, 출력 크기가 $m$이라면 가중치 행렬의 크기는 $(n, m)$이다. 따라서, 야코비안 행렬의 크기는 $(m, nm)$이 된다. 야코비안 행렬을 메모리에 올리는 것만으로 $nm^2$의 공간 복잡도가 필요하고, 야코비안을 그대로 활용해 역전파를 계산한다면 계산 복잡도는 $nm^2$이다.
+레이어의 입력 크기가 $n$이고, 출력 크기가 $m$이라면 가중치 행렬의 크기는 $(n, m)$이다. 따라서, 야코비안 행렬의 크기는 $(m, nm)$이 된다. 야코비안 행렬을 메모리에 올리는 것만으로 $O(nm^2)$의 공간 복잡도가 필요하고, 야코비안을 그대로 활용해 역전파를 계산한다면 계산 복잡도도 $O(nm^2)$이다.
 
-반면 VJP를 이용하면 계산 복잡도는 $nm$이다.
+반면 VJP를 이용하면 야코비안을 만들지 않고 $\mathbf{X}^{T} \frac{\partial L}{\partial \mathbf{y}}$ 를 바로 계산하므로, 계산 복잡도는 $O(nm)$이다.
