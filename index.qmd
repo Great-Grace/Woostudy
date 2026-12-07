@@ -1,0 +1,17 @@
+---
+title: "Woostudy"
+subtitle: "머신러닝·딥러닝을 공부하며 직접 유도하고 정리한 노트"
+listing:
+  contents:
+    - "**/*.md"
+    - "!README.md"
+  sort: "date desc"
+  type: table
+  fields: [date, title, categories]
+  categories: true
+  sort-ui: true
+  filter-ui: true
+  date-format: "YYYY-MM-DD"
+  feed: true
+page-layout: full
+---

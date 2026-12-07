@@ -1,0 +1,35 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "**/*.md"
+    - "!README.md"
+
+lang: ko
+
+website:
+  title: "Woostudy"
+  description: "머신러닝·딥러닝을 공부하며 직접 유도하고 정리한 노트"
+  site-url: https://great-grace.github.io/Woostudy/
+  repo-url: https://github.com/Great-Grace/Woostudy
+  navbar:
+    left:
+      - href: index.qmd
+        text: 노트
+    right:
+      - icon: github
+        href: https://github.com/Great-Grace/Woostudy
+      - icon: rss
+        href: index.xml
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    toc: true
+    html-math-method: mathjax
+
+filters:
+  - _filters/gfm-math.lua

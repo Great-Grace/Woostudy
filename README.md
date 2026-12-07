@@ -31,8 +31,8 @@
 
 | 소분류 | 노트 | 핵심 내용 |
 | --- | --- | --- |
-| 역전파 | [벡터 야코비안 곱(VJP)](딥러닝/역전파/벡터%20야코비안%20곱(VJP).md) | $\mathbf{y} = \mathbf{X}\mathbf{W}$ 의 역전파를 야코비안으로 계산해 $\mathbf{X}^T \frac{\partial L}{\partial \mathbf{y}}$ 도출, 복잡도 비교 |
-| 어텐션 | [어텐션](딥러닝/어텐션/어텐션.md) | Seq2Seq의 한계, 내적·Softmax·가중합으로 만드는 미분 가능한 소프트 룩업 |
+| 역전파 | [벡터 야코비안 곱(VJP)](딥러닝/벡터%20야코비안%20곱(VJP).md) | $\mathbf{y} = \mathbf{X}\mathbf{W}$ 의 역전파를 야코비안으로 계산해 $\mathbf{X}^T \frac{\partial L}{\partial \mathbf{y}}$ 도출, 복잡도 비교 |
+| 어텐션 | [어텐션](딥러닝/어텐션.md) | Seq2Seq의 한계, 내적·Softmax·가중합으로 만드는 미분 가능한 소프트 룩업 |
 
 ## 노트 간 흐름
 
@@ -78,3 +78,19 @@ GitHub에서 수식이 깨지지 않도록 지키는 규칙입니다.
 - 한 문단에 인라인 수식이 여럿이면 아래첨자를 `_{t}` 대신 `_t` 로 쓴다. `}_{` 가 기울임 표시로 먹힐 수 있다.
 - `\text{}` 안에 `$` 를 넣지 않고, `\bold`·`\space` 대신 `\mathbf`·`\ ` 를 쓴다.
 - 굵은 글씨는 괄호 앞에서 닫는다. `**용어(English)**라고` 는 깨지므로 `**용어**(English)라고` 로 쓴다.
+
+## 블로그
+
+노트는 Quarto로 빌드해 GitHub Pages(<https://great-grace.github.io/Woostudy/>)에 올린다. `main`에 push하면 `.github/workflows/publish.yml`이 자동으로 배포한다.
+
+- 새 노트 맨 위에 front matter를 넣는다. 카테고리는 폴더의 `_metadata.yml`에서 자동으로 붙는다. 새 폴더를 만들면 `_metadata.yml`도 함께 만든다.
+
+  ```yaml
+  ---
+  title: "노트 이름"
+  date: 2026-12-07
+  ---
+  ```
+
+- ```` ```math ```` 블록과 ``$`...`$`` 수식은 `_filters/gfm-math.lua`가 사이트용으로 변환하므로 위 작성 규칙을 그대로 따르면 된다.
+- 로컬 미리보기: `quarto preview`
