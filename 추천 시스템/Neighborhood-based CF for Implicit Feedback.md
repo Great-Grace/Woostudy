@@ -1,3 +1,8 @@
+---
+title: "Neighborhood-based CF for Implicit Feedback"
+date: 2026-12-08
+---
+
 # 암묵적 피드백(Implicit Feedback)
 
 피드백에는 크게 두 가지가 존재한다. 사용자가 명시적으로 평점을 매기는 피드백(Explicit Feedback), 그리고 사용자가 암묵적으로 남기는 피드백이 있다. 후자는 클릭, 방문 등의 지표를 활용하고 Do or Not 구조이기 때문에 Binary Matrix이다.
