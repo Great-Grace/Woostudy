@@ -16,8 +16,12 @@
 | | [테일러 전개](수학/미적분/테일러%20전개.md) | 한 점의 미분계수를 맞춰 다항함수로 근사하는 원리와 일반식 |
 | 선형대수 | [고윳값 분해](수학/선형대수/고윳값%20분해.md) | 특성방정식, $\mathbf{A} = \mathbf{V}\mathbf{\Lambda}\mathbf{V}^{-1}$, 대칭행렬의 직교 대각화와 계산 이점 |
 | | [특이값 분해](수학/선형대수/특이값%20분해.md) | $\mathbf{W}^T\mathbf{W}$, $\mathbf{W}\mathbf{W}^T$ 의 고윳값 분해로 $\mathbf{W} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^T$ 유도 |
+| | [Truncated SVD](수학/선형대수/Truncated%20SVD.md) | $\mathbf{W} = \sum \sigma_i \mathbf{u}_i \mathbf{v}_i^T$ 전개, 오차 최소 저랭크 근사 $\mathbf{U}\boldsymbol{\Sigma}_k\mathbf{V}^T$ 유도, 파라미터 $k(m+n)$ 로 경량화 |
 | 최적화 | [고윳값 분해와 헤시안 행렬](수학/최적화/고윳값%20분해와%20헤시안%20행렬.md) | 이차형식 $\sum \lambda_i c_i^2$ 로 교차항 제거, 고윳값 부호로 정부호성·안장점 판별 |
 | | [뉴턴-랩슨법](수학/최적화/뉴턴-랩슨법.md) | 접선으로 근을 찾는 반복법, $\boldsymbol{\theta} - \boldsymbol{H}^{-1}\nabla J$ 업데이트와 한계 |
+| 통계 | [엔트로피](수학/통계/엔트로피.md) | 음의 로그로 정의한 정보량, 정보량의 기댓값 $H(P)$ 와 혼란도(Perplexity) |
+| | [KL Divergence](수학/통계/KL%20Divergence.md) | 정보량 차이의 기댓값으로 $D_{\text{KL}}(P \parallel Q)$ 유도, $\ln t \le t-1$ 로 비음수성 증명, 비대칭성 |
+| | [크로스 엔트로피](수학/통계/크로스%20엔트로피.md) | $D_{\text{KL}} = H(P, Q) - H(P)$ 분해로 손실함수 도출, 최솟값이 $H(P)$ 인 이유 |
 
 ### 머신러닝
 
@@ -25,6 +29,7 @@
 | --- | --- | --- |
 | 선형 회귀 | [선형 회귀](머신러닝/선형%20회귀/선형%20회귀.md) | 가설 함수, 편향 흡수, MSE 비용함수, 경사하강법 업데이트 식 |
 | | [왜 제곱오차를 쓰는가](머신러닝/선형%20회귀/왜%20제곱오차를%20쓰는가.md) | 정규분포 오차의 최대우도 추정, 헤시안 $\mathbf{X}^T\mathbf{X}$ 로 볼록성 증명 |
+| | [왜 크로스 엔트로피를 쓰는가](머신러닝/선형%20회귀/왜%20크로스%20엔트로피를%20쓰는가.md) | 소프트맥스 분류의 음의 로그 우도가 곧 크로스 엔트로피, 도함수 $q_i - y_i$ |
 | | [정규방정식](머신러닝/선형%20회귀/정규방정식.md) | $\boldsymbol{\theta} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{y}$ 유도와 한계 |
 
 ### 딥러닝
@@ -33,6 +38,7 @@
 | --- | --- | --- |
 | 역전파 | [벡터 야코비안 곱(VJP)](딥러닝/벡터%20야코비안%20곱(VJP).md) | $\mathbf{y} = \mathbf{X}\mathbf{W}$ 의 역전파를 야코비안으로 계산해 $\mathbf{X}^T \frac{\partial L}{\partial \mathbf{y}}$ 도출, 복잡도 비교 |
 | 어텐션 | [어텐션](딥러닝/어텐션.md) | Seq2Seq의 한계, 내적·Softmax·가중합으로 만드는 미분 가능한 소프트 룩업 |
+| 파인튜닝 | [LoRA](딥러닝/LoRA.md) | 동결한 $\mathbf{W}$ 옆에 저랭크 어댑터 $\mathbf{B}\mathbf{A}$ 를 학습, $\mathbf{B} = \mathbf{0}$ 초기화와 $\frac{\alpha}{r}$ 스케일링 이유 |
 
 ## 노트 간 흐름
 
@@ -45,6 +51,11 @@ flowchart LR
     end
     subgraph 선형대수
         EVD[고윳값 분해] --> SVD[특이값 분해]
+        SVD --> TSVD[Truncated SVD]
+    end
+    subgraph 통계
+        ENT[엔트로피] --> KL[KL Divergence]
+        KL --> CE[크로스 엔트로피]
     end
     subgraph 최적화
         EH[고윳값 분해와 헤시안 행렬]
@@ -53,10 +64,14 @@ flowchart LR
     subgraph 선형 회귀
         LR[선형 회귀] --> SQ[왜 제곱오차를 쓰는가]
         SQ --> NE[정규방정식]
+        SQ --> WCE[왜 크로스 엔트로피를 쓰는가]
     end
     subgraph 딥러닝
         VJP[벡터 야코비안 곱] --> ATT[어텐션]
+        LORA[LoRA]
     end
+    CE --> WCE
+    TSVD --> LORA
     G --> LR
     H --> SQ
     J --> VJP
