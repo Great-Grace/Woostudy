@@ -40,6 +40,13 @@
 | 어텐션 | [어텐션](딥러닝/어텐션.md) | Seq2Seq의 한계, 내적·Softmax·가중합으로 만드는 미분 가능한 소프트 룩업 |
 | 파인튜닝 | [LoRA](딥러닝/LoRA.md) | 동결한 $\mathbf{W}$ 옆에 저랭크 어댑터 $\mathbf{B}\mathbf{A}$ 를 학습, $\mathbf{B} = \mathbf{0}$ 초기화와 $\frac{\alpha}{r}$ 스케일링 이유 |
 
+### 추천 시스템
+
+| 소분류 | 노트 | 핵심 내용 |
+| --- | --- | --- |
+| 협업 필터링 | [Collaborative Filtering](추천%20시스템/Collaborative%20Filtering.md) | 평점 행렬 기반 협업 필터링의 아이디어, 이웃 기반과 모델 기반 분류, 희소성·콜드 스타트·인기 편향(MNAR) 한계 |
+| | [이웃 기반 협업 필터링](추천%20시스템/이웃%20기반%20협업%20필터링.md) | 평균 중심 정규화와 코사인 유사도, 교집합 크기 패널티, 사용자 기반·아이템 기반 가중평균 예측과 아이템 기반의 강점 |
+
 ## 노트 간 흐름
 
 ```mermaid
@@ -69,6 +76,9 @@ flowchart LR
     subgraph 딥러닝
         VJP[벡터 야코비안 곱] --> ATT[어텐션]
         LORA[LoRA]
+    end
+    subgraph 추천 시스템
+        CF[Collaborative Filtering] --> NCF[이웃 기반 협업 필터링]
     end
     CE --> WCE
     TSVD --> LORA
