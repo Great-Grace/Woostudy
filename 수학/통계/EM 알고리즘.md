@@ -57,7 +57,7 @@ EM을 시작하려면 파라미터의 초기값이 필요하다. 간단하게 $\
 l(\boldsymbol{\theta}) = \sum_{i=1}^{m} \log P(\mathbf{x}^{(i)}; \boldsymbol{\theta}) = \sum_{i=1}^{m} \log \sum_{j=1}^{k} P(\mathbf{x}^{(i)}, z^{(i)}=j; \boldsymbol{\theta})
 ```
 
-파라미터의 초기값은 확보했지만, 이제 계산의 문제가 있다. 위의 함수는 미분을 하더라도 변수가 복잡하게 얽혀 풀기가 어렵다. 문제는 로그가 시그마 바깥에 있다는 것인데, 이를 해결하기 위해 젠슨 부등식(Jensen's inequality)을 이용하자.
+파라미터의 초기값은 확보했지만, 이제 계산의 문제가 있다. 위의 함수는 미분을 하더라도 변수가 복잡하게 얽혀 풀기가 어렵다. 문제는 로그가 시그마 바깥에 있다는 것인데, 이를 해결하기 위해 [젠슨 부등식](../미적분/젠슨%20부등식.md)(Jensen's inequality)을 이용하자.
 
 ```math
 \mathbb{E}[f(X)] \le f(\mathbb{E}[X]) \quad (f\text{는 오목함수})
@@ -247,7 +247,7 @@ $\mathbf{d}_{ij} = \mathbf{x}^{(i)} - \boldsymbol{\mu}_j$라 하면 다음과 �
 
 ### $\phi_j$에 대한 미분
 
-$\boldsymbol{\phi}$에는 $\sum_j \phi_j = 1$이라는 제약이 있으므로 라그랑주 승수법을 사용한다.
+$\boldsymbol{\phi}$에는 $\sum_j \phi_j = 1$이라는 제약이 있으므로 [라그랑주 승수법](../라그랑주%20승수법.md)을 사용한다.
 
 ```math
 \mathcal{L}(\boldsymbol{\phi}, \beta) = \sum_{i=1}^{m} \sum_{j=1}^{k} w_j^{(i)} \log \phi_j + \beta \left( \sum_{j=1}^{k} \phi_j - 1 \right)

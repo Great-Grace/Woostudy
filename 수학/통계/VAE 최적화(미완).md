@@ -1,6 +1,6 @@
 # 최적화
 
-결론은 VAE에서 ELBO를 최대화하는 것이 최적화의 방향성이다. 우선 미분하기에 앞서 ELBO 식을 더 풀어써보자.
+결론은 [VAE](VAE(미완).md)에서 ELBO를 최대화하는 것이 최적화의 방향성이다. 우선 미분하기에 앞서 ELBO 식을 더 풀어써보자.
 
 ```math
 \text{ELBO} = \mathbb{E} \left[
@@ -66,7 +66,7 @@ z = \mu + \sigma \odot \epsilon, \epsilon \sim \mathcal{N}(0, 1)
 \right)
 ```
 
-KL 발산도 미분해보자. 정규분포로 가정했으므로 다음과 같이 쓸 수 있다.
+[KL 발산](KL%20Divergence.md)도 미분해보자. 정규분포로 가정했으므로 다음과 같이 쓸 수 있다.
 
 ```math
 D_{KL}(q_{\phi}(z | x) \Vert P(z; \theta))

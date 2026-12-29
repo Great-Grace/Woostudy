@@ -15,7 +15,7 @@ date: 2026-12-08
 
 CF는 두 가지의 큰 분류가 존재한다.
 
-- 이웃 기반 CF(Neighborhood-based CF)
+- [이웃 기반 CF](이웃%20기반%20협업%20필터링.md)(Neighborhood-based CF)
 - 모델 기반 CF(Model-based CF)
 
 이웃 기반은 적절한 이웃을 활용해 추천을 제공한다. 평점 행렬을 메모리에 두고 유사도를 계산하는 구조이기 때문에 Memory-based 라고 부르기도 한다. 자세한 종류는 다음과 같다.

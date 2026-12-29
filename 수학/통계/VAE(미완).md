@@ -5,7 +5,7 @@ date: 2026-12-14
 
 # EM 알고리즘의 한계
 
-[EM 알고리즘](EM%20알고리즘.md)은 여러 분포에서 나온 데이터가 섞여 있을 때, 데이터의 출처(잠재 변수)와 각 분포를 함께 찾아내는 알고리즘이다. E-Step에서 사후 확률을 정확히 계산해 젠슨 부등식의 등호를 맞추고, M-Step에서 닫힌 해로 파라미터를 갱신하며 반복 최적화한다.
+[EM 알고리즘](EM%20알고리즘.md)은 여러 분포에서 나온 데이터가 섞여 있을 때, 데이터의 출처(잠재 변수)와 각 분포를 함께 찾아내는 알고리즘이다. E-Step에서 사후 확률을 정확히 계산해 [젠슨 부등식](../미적분/젠슨%20부등식.md)의 등호를 맞추고, M-Step에서 닫힌 해로 파라미터를 갱신하며 반복 최적화한다.
 
 이 절차가 깔끔하게 돌아가는 이유는 잠재 변수가 $k$개 중 하나를 고르는 카테고리컬 변수이기 때문이다. 사후 확률의 분모가 $k$개 항의 합이므로 계산할 수 있다. 그런데 잠재 변수가 **연속형 벡터**이고, 잠재 변수와 데이터의 관계가 신경망처럼 복잡하다면 합이 적분이 되어 사후 확률을 계산할 수 없다. E-Step부터 막히는 것이다.
 
@@ -225,7 +225,7 @@ P(\mathbf{x} \mid \mathbf{z}; \boldsymbol{\theta}) &= \mathcal{N}\big(f_{\theta}
 
 ### 준비: 이름 붙이기
 
-디코더 출력과 그 야코비안에 이름을 붙인다.
+디코더 출력과 그 [야코비안](../미적분/야코비안%20행렬.md)에 이름을 붙인다.
 
 ```math
 \hat{\mathbf{x}} = f_{\theta}(\mathbf{z}), \qquad J_{\theta} = \frac{\partial f_{\theta}(\mathbf{z})}{\partial \boldsymbol{\theta}}, \qquad J_{z} = \frac{\partial f_{\theta}(\mathbf{z})}{\partial \mathbf{z}}
@@ -255,7 +255,7 @@ KL 항에는 $\boldsymbol{\theta}$가 없다.
 
 ### ③ 재구성 항과 인코더
 
-이번에는 기댓값을 취하는 분포 자체가 $\boldsymbol{\phi}$에 의존하므로, 미분을 안으로 넣을 수 없다. 로그 우도 안에는 $\boldsymbol{\phi}$가 없고, $\boldsymbol{\phi}$는 오직 "$\mathbf{z}$를 어디서 뽑느냐"에만 영향을 준다. 그런데 샘플링 연산은 미분할 수 없으므로 그래디언트가 끊긴다.
+이번에는 기댓값을 취하는 분포 자체가 $\boldsymbol{\phi}$에 의존하므로, 미분을 안으로 넣을 수 없다. 로그 우도 안에는 $\boldsymbol{\phi}$가 없고, $\boldsymbol{\phi}$는 오직 "$\mathbf{z}$를 어디서 뽑느냐"에만 영향을 준다. 그런데 샘플링 연산은 미분할 수 없으므로 [그래디언트](../미적분/그래디언트.md)가 끊긴다.
 
 ```math
 \nabla_{\phi} \, \mathbb{E}_{\mathbf{z} \sim q_{\phi}} \left[ f(\mathbf{z}) \right] \neq \mathbb{E}_{\mathbf{z} \sim q_{\phi}} \left[ \nabla_{\phi} f(\mathbf{z}) \right]

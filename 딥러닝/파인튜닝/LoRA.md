@@ -11,13 +11,13 @@ date: 2026-12-07
 
 # Truncated SVD
 
-정방행렬이 아닌 일반적인 행렬이라도, 고윳값 분해를 응용한 특이값 분해(Singular Value Decomposition, SVD)를 진행할 수 있다. 결과는 다음과 같다.
+정방행렬이 아닌 일반적인 행렬이라도, [고윳값 분해](../../수학/선형대수/고윳값%20분해.md)를 응용한 [특이값 분해](../../수학/선형대수/특이값%20분해.md)(Singular Value Decomposition, SVD)를 진행할 수 있다. 결과는 다음과 같다.
 
 ```math
 \mathbf{W} = \mathbf{U}_{(m \times m)} \mathbf{\Sigma}_{(m \times n)} \mathbf{V}_{(n \times n)}^{T}
 ```
 
-또한 Truncated SVD 기법을 이용하면, 파라미터 규모를 크게 압축시키면서도 정보량 손실을 최소화할 수 있다. 결과는 다음과 같다.
+또한 [Truncated SVD](../../수학/선형대수/Truncated%20SVD.md) 기법을 이용하면, 파라미터 규모를 크게 압축시키면서도 정보량 손실을 최소화할 수 있다. 결과는 다음과 같다.
 
 ```math
 \mathbf{W} \approx \mathbf{U}_{(m \times k)} \mathbf{\Sigma}_{k} \mathbf{V}_{(k \times n)}^{T}
