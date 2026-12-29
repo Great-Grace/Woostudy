@@ -2,7 +2,7 @@
 
 수학·머신러닝·딥러닝·추천 시스템·네트워크를 공부하며 직접 유도하고 정리한 노트입니다.
 
-웹 블로그: <https://great-grace.github.io/Woostudy/>
+웹 블로그: <https://wxxtae.github.io/Woostudy/>
 
 ## 목차
 
@@ -181,7 +181,7 @@ GitHub에서 수식이 깨지지 않도록 지키는 규칙입니다.
 
 ## 블로그
 
-노트는 Quarto로 빌드해 GitHub Pages(<https://great-grace.github.io/Woostudy/>)에 올린다. `main`에 push하면 `.github/workflows/publish.yml`이 자동으로 배포한다.
+노트는 Quarto로 빌드해 GitHub Pages(<https://wxxtae.github.io/Woostudy/>)에 올린다. `main`에 push하면 `.github/workflows/publish.yml`이 자동으로 배포한다.
 
 - 새 노트 맨 위에 front matter를 넣는다. 카테고리는 폴더의 `_metadata.yml`에서 자동으로 붙는다. 새 폴더를 만들면 `_metadata.yml`도 함께 만든다.
 

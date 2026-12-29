@@ -11,15 +11,15 @@ lang: ko
 website:
   title: "Woostudy"
   description: "머신러닝·딥러닝을 공부하며 직접 유도하고 정리한 노트"
-  site-url: https://great-grace.github.io/Woostudy/
-  repo-url: https://github.com/Great-Grace/Woostudy
+  site-url: https://wxxtae.github.io/Woostudy/
+  repo-url: https://github.com/wxxtae/Woostudy
   navbar:
     left:
       - href: index.qmd
         text: 노트
     right:
       - icon: github
-        href: https://github.com/Great-Grace/Woostudy
+        href: https://github.com/wxxtae/Woostudy
       - icon: rss
         href: index.xml
 
